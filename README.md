@@ -46,24 +46,69 @@ MartNova provides a centralized system to organize these activities, reduce repe
 | JavaScript | Frontend interactions and API communication |
 | Maven | Build and dependency management |
 
-## 📁 Project Structure
+## 🏗️ Project Architecture
+
+MartNova follows a layered architecture to keep the application organized, maintainable, and easy to understand.
 
 ```text
-src/
-└── main/
-    ├── java/com/shopease/
-    │   ├── controller/       # REST API controllers
-    │   ├── entity/           # Database entities
-    │   ├── repository/       # DAO classes
-    │   ├── security/         # Authentication configuration
-    │   ├── service/          # Business logic
-    │   └── ShopEaseApplication.java
-    └── resources/
-        ├── static/           # HTML, CSS and JavaScript
-        └── application.properties
-pom.xml
-README.md
+MartNova/
+│
+├── src/
+│   └── main/
+│       ├── java/com/shopease/
+│       │   │
+│       │   ├── controller/
+│       │   │   ├── AuthController.java
+│       │   │   ├── ProductController.java
+│       │   │   ├── SaleController.java
+│       │   │   ├── DashboardController.java
+│       │   │   └── ApiExceptionHandler.java
+│       │   │
+│       │   ├── entity/
+│       │   │   ├── Product.java
+│       │   │   ├── Sale.java
+│       │   │   ├── SaleItem.java
+│       │   │   └── ShopOwner.java
+│       │   │
+│       │   ├── repository/
+│       │   │   ├── ProductDAO.java
+│       │   │   ├── SaleDAO.java
+│       │   │   └── ShopOwnerDAO.java
+│       │   │
+│       │   ├── service/
+│       │   │   ├── ProductService.java
+│       │   │   └── SaleService.java
+│       │   │
+│       │   ├── security/
+│       │   │   ├── SecurityConfig.java
+│       │   │   ├── ShopOwnerService.java
+│       │   │   └── DefaultOwnerSetup.java
+│       │   │
+│       │   └── ShopEaseApplication.java
+│       │
+│       └── resources/
+│           ├── static/
+│           │   ├── index.html
+│           │   ├── login.html
+│           │   ├── style.css
+│           │   ├── script.js
+│           │   └── login.js
+│           │
+│           └── application.properties
+│
+├── pom.xml
+├── README.md
+└── .gitignore
 ```
+
+### Architecture Overview
+
+- **Controller Layer:** Handles HTTP requests and REST API operations.
+- **Service Layer:** Contains business logic for products, inventory, and sales.
+- **Repository Layer:** Handles database operations using Hibernate.
+- **Entity Layer:** Defines database entities such as Product, Sale, SaleItem, and ShopOwner.
+- **Security Layer:** Manages authentication, password encryption, and application access.
+- **Frontend Layer:** Provides the user interface using HTML, CSS, and JavaScript.
 
 ## ⚙️ Setup and Run
 

@@ -1,1 +1,162 @@
 
+# 🛍️ MartNova – Smart Retail System
+
+**Manage smarter. Grow faster.**
+
+MartNova is a web-based application designed to simplify everyday grocery-store operations. It helps a shop owner manage products, monitor inventory, generate bills and track sales from one place.
+
+## 📌 Problem Statement
+
+Many small retail stores maintain product details, stock quantities and sales records manually using notebooks or spreadsheets. This can lead to calculation errors, outdated stock information, time-consuming billing and difficulty tracking previous sales.
+
+MartNova provides a centralized system to organize these activities, reduce repetitive manual work and make daily store operations easier.
+
+## ✨ Features
+
+- 🔐 **Owner Login:** Secure login and logout for the shop owner.
+- 📦 **Product Management:** Add, view, update, search and delete products.
+- 📊 **Inventory Monitoring:** View available quantities and identify low-stock products.
+- 🧾 **Billing:** Create bills for multiple products with automatic total calculation.
+- 🔄 **Automatic Stock Update:** Reduce product quantities after a successful sale.
+- 📜 **Sales History:** View previous sales and their details.
+- 📈 **Dashboard:** View product count, today's sales, low-stock count and total sales count.
+
+## 🎯 Problems MartNova Helps Resolve
+
+| Problem | MartNova solution |
+|---|---|
+| Product details are scattered across notebooks or files. | Keeps product information in one database. |
+| Manual stock tracking can become inaccurate. | Updates stock automatically after sales. |
+| Low-stock products may go unnoticed. | Highlights products at or below their minimum stock level. |
+| Manual bill calculations take time and can cause errors. | Calculates item totals and the final bill automatically. |
+| Previous sales are difficult to track. | Stores sales records and their item details. |
+| Store performance is not easy to review. | Displays key sales and inventory figures on the dashboard. |
+
+## 🛠️ Technology Stack
+
+| Technology | Usage |
+|---|---|
+| Java 17 | Backend programming |
+| Spring Boot | Backend application and REST APIs |
+| Spring Security | Owner authentication and session management |
+| Hibernate ORM | Database operations |
+| MySQL | Data storage |
+| HTML5 | Frontend structure |
+| CSS3 | Frontend styling |
+| JavaScript | Frontend interactions and API communication |
+| Maven | Build and dependency management |
+
+## 📁 Project Structure
+
+```text
+src/
+└── main/
+    ├── java/com/shopease/
+    │   ├── controller/       # REST API controllers
+    │   ├── entity/           # Database entities
+    │   ├── repository/       # DAO classes
+    │   ├── security/         # Authentication configuration
+    │   ├── service/          # Business logic
+    │   └── ShopEaseApplication.java
+    └── resources/
+        ├── static/           # HTML, CSS and JavaScript
+        └── application.properties
+pom.xml
+README.md
+```
+
+## ⚙️ Setup and Run
+
+### Prerequisites
+
+- JDK 17
+- MySQL 8
+- Maven
+- IDE such as Eclipse or IntelliJ IDEA
+
+### 1. Create the database
+
+Start MySQL and run:
+
+```sql
+CREATE DATABASE IF NOT EXISTS `8dec`;
+```
+
+### 2. Configure database credentials
+
+Open `src/main/resources/application.properties` and update the MySQL username and password:
+
+```properties
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/8dec?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD:1234}
+```
+
+Use your own local MySQL credentials. You can also provide `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` as environment variables.
+
+### 3. Configure the owner account
+
+The default development settings are:
+
+```properties
+shopease.owner.username=admin
+shopease.owner.password=admin123
+shopease.owner.full-name=Shop Owner
+```
+
+Change the default password before using the application beyond local testing. The initial owner is created when the `shop_owners` table is empty.
+
+### 4. Run the application
+
+From the project directory (the directory containing `pom.xml`), run:
+
+```bash
+mvn spring-boot:run
+```
+
+Alternatively, open the project in Eclipse as an existing Maven project and run `ShopEaseApplication.java`.
+
+### 5. Open the application
+
+Visit:
+
+```text
+http://localhost:8080
+```
+
+Log in using the owner credentials configured above.
+
+## 🔗 Main API Endpoints
+
+All `/api/**` endpoints require an authenticated session.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/products` | Get all products |
+| GET | `/api/products/{id}` | Get a product by ID |
+| POST | `/api/products` | Add a product |
+| PUT | `/api/products/{id}` | Update a product |
+| DELETE | `/api/products/{id}` | Delete a product |
+| GET | `/api/products/search?name=rice` | Search products by name |
+| GET | `/api/products/low-stock` | Get low-stock products |
+| POST | `/api/sales` | Create a sale |
+| GET | `/api/sales` | Get sales history |
+| GET | `/api/dashboard` | Get dashboard summary |
+
+## 🚀 Future Enhancements
+
+- Printable or downloadable invoices.
+- Supplier and purchase records.
+- Customer details and purchase history.
+- Sales reports with date filters and charts.
+- Export product and sales data to PDF or CSV.
+- Multiple staff accounts with role-based access.
+
+---
+
+## 📌 Project Details
+
+- **Project Name:** MartNova
+- **Project Type:** Full-Stack Web Application
+- **Domain:** Grocery and Retail
+- **Tagline:** *Manage smarter. Grow faster.*

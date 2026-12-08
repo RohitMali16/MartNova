@@ -1,9 +1,15 @@
 
-# 🛍️ MartNova – Smart Retail System
+#  MartNova – Smart Retail System
 
 **Manage smarter. Grow faster.**
 
 MartNova is a web-based application designed to simplify everyday grocery-store operations. It helps a shop owner manage products, monitor inventory, generate bills and track sales from one place.
+
+## 🎥 Demo Video
+
+Watch the complete project demonstration here:
+
+**Drive link** : https://drive.google.com/file/d/1a7APMYGo1UcpWviYVlBEWagcCTlrhlrH/view?usp=sharing
 
 ## 📌 Problem Statement
 

@@ -194,14 +194,16 @@ All `/api/**` endpoints require an authenticated session.
 | GET | `/api/sales` | Get sales history |
 | GET | `/api/dashboard` | Get dashboard summary |
 
-## 🚀 Future Enhancements
-
-- Printable or downloadable invoices.
-- Supplier and purchase records.
-- Customer details and purchase history.
-- Sales reports with date filters and charts.
-- Export product and sales data to PDF or CSV.
-- Multiple staff accounts with role-based access.
+**🚀 Future Improvements**
+- Product Returns and Refunds: Allow shop owners to process returned products, calculate refund amounts, and update stock automatically.
+- Multiple Payment Methods: Support cash, UPI, debit cards, and credit cards while recording the payment method for each transaction.
+- Discount and Coupon Management: Apply percentage-based or fixed discounts to bills and support promotional coupon codes.
+- Automated Database Backup: Schedule regular database backups and provide an option to restore data when required.
+- Email and SMS Notifications: Send digital bills and important transaction notifications to customers.
+- Profit Margin Analysis: Calculate product-wise profit by comparing purchase prices with selling prices.
+- Bill Cancellation: Allow authorized users to cancel incorrect transactions while maintaining accurate inventory records.
+- Scanner : Barcode scanning to add products to a bill faster.
+- Integration Testing : Automated tests (e.g. supertest + a test database) for the bill transaction.
 
 ---
 

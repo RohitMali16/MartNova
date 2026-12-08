@@ -138,9 +138,9 @@ CREATE DATABASE IF NOT EXISTS `8dec`;
 Open `src/main/resources/application.properties` and update the MySQL username and password:
 
 ```properties
-spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/8dec?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/db_name?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
 spring.datasource.username=${DB_USERNAME:root}
-spring.datasource.password=${DB_PASSWORD:1234}
+spring.datasource.password=${DB_PASSWORD:YOUR_PASS}
 ```
 
 Use your own local MySQL credentials. You can also provide `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` as environment variables.
@@ -150,8 +150,8 @@ Use your own local MySQL credentials. You can also provide `DB_URL`, `DB_USERNAM
 The default development settings are:
 
 ```properties
-shopease.owner.username=admin
-shopease.owner.password=admin123
+shopease.owner.username=xyz
+shopease.owner.password=xyx11
 shopease.owner.full-name=Shop Owner
 ```
 
@@ -194,6 +194,7 @@ All `/api/**` endpoints require an authenticated session.
 | GET | `/api/sales` | Get sales history |
 | GET | `/api/dashboard` | Get dashboard summary |
 
+---
 **🚀 Future Improvements**
 - Product Returns and Refunds: Allow shop owners to process returned products, calculate refund amounts, and update stock automatically.
 - Multiple Payment Methods: Support cash, UPI, debit cards, and credit cards while recording the payment method for each transaction.

@@ -180,6 +180,7 @@ Command line alternative: `mvn spring-boot:run`
 http://localhost:8080 — you are sent to the login page first. Log in with the owner account
 from step 2b. Use **Log out** in the top-right corner when finished.
 
+---
 ## 🔗 Main API Endpoints
 
 All `/api/**` endpoints require an authenticated session.

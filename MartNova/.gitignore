@@ -1,0 +1,7 @@
+
+# Maven build directory
+target/
+
+# Environment files
+.env
+.env.*

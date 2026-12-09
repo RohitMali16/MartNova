@@ -157,25 +157,28 @@ shopease.owner.full-name=Shop Owner
 
 Change the default password before using the application beyond local testing. The initial owner is created when the `shop_owners` table is empty.
 
-### 4. Run the application
+### 4. Import into Eclipse
+1. Extract the ZIP.
+2. **File → Import → Maven → Existing Maven Projects** → Browse to the `ShopEase` folder → Finish.
+3. Right-click the project → **Maven → Update Project…** → tick **Force Update of Snapshots/Releases** → OK.
+   (Eclipse needs internet access to download dependencies the first time.)
+4. Make sure the project uses **JDK 17** (Project → Properties → Java Build Path / Java Compiler).
 
-From the project directory (the directory containing `pom.xml`), run:
+> If you previously imported the old version, **delete the old project from Eclipse first**
+> (and tick "Delete project contents" only if you no longer need the old folder) so the
+> old `HibernateUtil` / DevTools setup is not still on the build path.
 
-```bash
-mvn spring-boot:run
-```
+### 5. Start the application
+Right-click `src/main/java/com/shopease/ShopEaseApplication.java` → **Run As → Java Application**
+(or **Run As → Spring Boot App** if you have Spring Tools installed).
 
-Alternatively, open the project in Eclipse as an existing Maven project and run `ShopEaseApplication.java`.
+Wait for `Started ShopEaseApplication` in the console.
 
-### 5. Open the application
+Command line alternative: `mvn spring-boot:run`
 
-Visit:
-
-```text
-http://localhost:8080
-```
-
-Log in using the owner credentials configured above.
+### 6. Open in the browser
+http://localhost:8080 — you are sent to the login page first. Log in with the owner account
+from step 2b. Use **Log out** in the top-right corner when finished.
 
 ## 🔗 Main API Endpoints
 
